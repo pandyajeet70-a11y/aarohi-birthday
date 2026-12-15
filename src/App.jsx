@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles, Gift, Flower2, Mail, Stars, ChevronDown } from "lucide-react";
 
@@ -17,6 +17,20 @@ const notes = {
   "PETAL POETRY": "Lily petals • tulip • clean musk — a garden after the rain.",
   "CLOUD NINE": "Bergamot • peony • cashmere woods — soft, dreamy and unforgettable."
 };
+
+const BIRTHDAY_TARGET = new Date(2026, 11, 18, 0, 0, 0);
+
+function getCountdown() {
+  const remaining = Math.max(0, BIRTHDAY_TARGET.getTime() - Date.now());
+  const totalSeconds = Math.floor(remaining / 1000);
+
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60
+  };
+}
 
 function Flower({ type = "tulip", className = "" }) {
   if (type === "lily") return (
@@ -71,6 +85,15 @@ function App() {
   const [letterOpen, setLetterOpen] = useState(false);
   const [hearts, setHearts] = useState(0);
   const [perfumeNote, setPerfumeNote] = useState("");
+  const [countdown, setCountdown] = useState(getCountdown);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCountdown(getCountdown());
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   const growFlower = () => setFlowerCount((n) => Math.min(n + 1, 12));
   const nextCompliment = () => setCompliment(compliments[Math.floor(Math.random() * compliments.length)]);
@@ -88,7 +111,15 @@ function App() {
           <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.12,duration:.8}}>Aarohi’s<br/><em>Chapter Twenty</em></motion.h1>
           <motion.p initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.25,duration:.8}}>A tiny corner of the internet, made of flowers, fragrance and all the little things that make you, you.</motion.p>
           <motion.a initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}} className="primary-link" href="#little-things">Step into your little world <span>↗</span></motion.a>
-          <div className="hero-date">16 · 12 · TWENTY</div>
+          <div className="hero-date">18 · 12 · TWENTY</div>
+          <div className="birthday-countdown" aria-live="polite">
+            {["days", "hours", "minutes", "seconds"].map((unit) => (
+              <div className="countdown-unit" key={unit}>
+                <strong>{String(countdown[unit]).padStart(2, "0")}</strong>
+                <span>{unit}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="hero-art">
           <div className="sun-disc"/>
@@ -199,7 +230,7 @@ function App() {
         <div className="footer-flower">✿</div>
         <p>made of sky blue wishes, tulips & lilies</p>
         <h2>Happy Birthday, Aarohi.</h2>
-        <span>CHAPTER TWENTY · 16 DECEMBER</span>
+        <span>CHAPTER TWENTY · 18 DECEMBER</span>
       </footer>
     </main>
   );
