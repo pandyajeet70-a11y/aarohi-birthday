@@ -1,6 +1,7 @@
-import React, { useRef, useState } from "react";
+
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Sparkles, Music2, Gift, Flower2, Mail, Stars, Volume2, VolumeX, ChevronDown } from "lucide-react";
+import { Heart, Sparkles, Gift, Flower2, Mail, Stars, ChevronDown } from "lucide-react";
 
 const compliments = [
   "You make ordinary days feel a little more magical.",
@@ -35,6 +36,7 @@ function Flower({ type = "tulip", className = "" }) {
       </g>
     </svg>
   );
+
   return (
     <svg className={className} viewBox="0 0 100 140" aria-hidden="true">
       <path d="M50 132 C49 97 52 64 50 32" fill="none" stroke="#719d82" strokeWidth="4" strokeLinecap="round"/>
@@ -69,23 +71,6 @@ function App() {
   const [letterOpen, setLetterOpen] = useState(false);
   const [hearts, setHearts] = useState(0);
   const [perfumeNote, setPerfumeNote] = useState("");
-  const [musicOn, setMusicOn] = useState(false);
-  const audioRef = useRef(null);
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (musicOn) {
-      audio.pause();
-      setMusicOn(false);
-    } else {
-      try {
-        await audio.play();
-        setMusicOn(true);
-      } catch {
-        alert("Add your music file as public/music.mp3 first, then try again.");
-      }
-    }
-  };
 
   const growFlower = () => setFlowerCount((n) => Math.min(n + 1, 12));
   const nextCompliment = () => setCompliment(compliments[Math.floor(Math.random() * compliments.length)]);
@@ -94,9 +79,6 @@ function App() {
     <main>
       <div className="topbar">
         <a className="brand" href="#home"><span className="brand-mark">a.</span> a little world for Aarohi</a>
-        <button className="music-toggle" onClick={toggleMusic}>
-          {musicOn ? <Volume2 size={16}/> : <VolumeX size={16}/>} {musicOn ? "Music on" : "Music off"}
-        </button>
       </div>
 
       <section className="hero" id="home">
@@ -119,6 +101,30 @@ function App() {
           <span className="sparkle s1">✧</span><span className="sparkle s2">✦</span><span className="sparkle s3">✧</span>
         </div>
         <a className="scroll-cue" href="#little-things"><ChevronDown size={16}/> SCROLL A LITTLE</a>
+      </section>
+
+      {/* LOVE STORY MUSIC - RIGHT BELOW HERO */}
+      <section className="spotify-section section-pad">
+        <div className="music-card">
+          <div className="music-card-top">
+            <span className="music-tag">A LITTLE SOUNDTRACK ♡</span>
+            <span className="music-wave">♫</span>
+          </div>
+          <h2>A song for <em>your story.</em></h2>
+          <p>Because every beautiful chapter deserves its own soundtrack.</p>
+          <div className="music-player">
+            <iframe
+              title="Love Story - Taylor Swift"
+              src="https://open.spotify.com/embed/track/3CeCwYWvdfXbZLXFhBrbnf?utm_source=generator"
+              width="100%"
+              height="152"
+              style={{ borderRadius: "12px", border: 0 }}
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            />
+          </div>
+          <span className="music-footer">LOVE STORY · TAYLOR SWIFT · ♡</span>
+        </div>
       </section>
 
       <section className="intro section-pad" id="little-things">
@@ -189,7 +195,12 @@ function App() {
         </div>
       </section>
 
-      <footer><div className="footer-flower">✿</div><p>made of sky blue wishes, tulips & lilies</p><h2>Happy Birthday, Aarohi.</h2><span>CHAPTER TWENTY · 16 DECEMBER</span></footer>
+      <footer>
+        <div className="footer-flower">✿</div>
+        <p>made of sky blue wishes, tulips & lilies</p>
+        <h2>Happy Birthday, Aarohi.</h2>
+        <span>CHAPTER TWENTY · 16 DECEMBER</span>
+      </footer>
     </main>
   );
 }
